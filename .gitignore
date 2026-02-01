@@ -31,35 +31,6 @@
 **/.runtime/
 
 # =============================================================================
-# Workspace-specific configuration (never deploy from this repo)
-# =============================================================================
-# These files are unique to each Gastown workspace and should not be version
-# controlled here. They should be configured directly in the target workspace.
-mayor/overseer.json
-mayor/rigs.json
-mayor/daemon.json
-mayor/town.json
-settings/
-daemon/
-
-# =============================================================================
-# Beads runtime data (keep only config.yaml)
-# =============================================================================
-.beads/beads.db*
-.beads/issues.jsonl
-.beads/routes.jsonl
-.beads/metadata.json
-.beads/formulas/
-.beads/.installed.json
-
-# =============================================================================
-# Event streams and logs
-# =============================================================================
-.events.jsonl
-.feed.jsonl
-logs/
-
-# =============================================================================
 # Rig .beads symlinks (point to ignored mayor/rig/.beads, recreated on setup)
 # =============================================================================
 # Add rig-specific symlinks here, e.g.:

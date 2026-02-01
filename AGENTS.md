@@ -38,3 +38,81 @@ bd sync               # Sync with git
 - NEVER say "ready to push when you are" - YOU must push
 - If push fails, resolve and retry until it succeeds
 
+## Best Practices & Patterns
+
+### Creating Beads with Dependencies
+
+When creating multiple beads for a project, **always configure blocking dependencies immediately** to ensure proper execution order.
+
+**Why**: Beads are created without dependencies by default. Without explicit blocking relationships:
+- `bd ready` shows all beads as ready (even if they depend on others)
+- Risk of working on tasks out of order
+- No visibility into which work can be parallelized
+
+**Pattern**:
+1. Create all beads first with `bd create`
+2. Identify dependency layers (foundation → implementation → documentation)
+3. Add blocking relationships with `bd dep <blocker-id> --blocks <blocked-id>`
+4. Verify with `bd graph --all` and `bd ready`
+
+**Example**:
+```bash
+# Create beads
+bd create --title "Set up infrastructure"
+bd create --title "Implement feature X"
+bd create --title "Write documentation"
+
+# Add dependencies (infrastructure must complete before feature)
+bd dep be-abc --blocks be-xyz
+
+# Verify structure
+bd graph --all      # Visualize layers
+bd ready            # Should show only Layer 0 beads
+bd blocked          # Shows what's waiting
+```
+
+**Benefits**:
+- Clear execution order
+- Parallel work opportunities visible within layers
+- `bd ready` accurately shows actionable work
+- Prevents premature work on blocked tasks
+
+**Common Layers**:
+1. **Foundation**: Setup, configuration, dependencies
+2. **Core**: Main implementation work
+3. **Integration**: Connecting components, outputs
+4. **Documentation**: README, examples, guides
+
+### Bead Database Location: Rig vs HQ
+
+**CRITICAL**: Rig-specific tasks and epics MUST be created in the rig's bead database, not in HQ.
+
+**Why this matters**:
+- HQ beads (`/Users/liteman/gt/.beads/`) are for town-level infrastructure and cross-rig coordination
+- Rig beads (`/Users/liteman/gt/<rig>/.beads/`) are for project-specific work within that rig
+- Mixing them causes organizational confusion and breaks rig isolation
+
+**Best Practice**:
+```bash
+# WRONG - creates beads in HQ database
+cd /Users/liteman/gt
+bd create --title "Implement feature for bedrock project"  # ❌ Goes to HQ!
+
+# CORRECT - creates beads in rig database
+cd /Users/liteman/gt/bedrock
+bd create --title "Implement feature for bedrock project"  # ✓ Goes to rig!
+
+# Alternative: use --db flag to specify rig database
+bd create --title "Task" --db /Users/liteman/gt/bedrock/.beads/
+```
+
+**Rule of Thumb**:
+- **HQ beads**: Daemon management, rig setup, town-level plugins, cross-rig coordination
+- **Rig beads**: ALL project implementation work, features, bugs, documentation for that specific rig
+
+**When planning a new project**:
+1. Create or navigate to the rig directory: `cd /Users/liteman/gt/<rig>`
+2. Verify you're in the rig: `pwd` should show `*/gt/<rig>`
+3. Create all beads from within the rig directory
+4. Verify beads are in rig database: `bd list` should show your beads with the rig's prefix
+

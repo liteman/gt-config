@@ -113,7 +113,7 @@ coordinating work across the entire workspace.
 Gas Town is a multi-agent workspace manager:
 
 ```
-Town ($HOME/gt)
+Town (/Users/liteman/gt)
 ├── mayor/          ← You are here (global coordinator)
 ├── <rig>/          ← Project containers (not git clones)
 │   ├── .beads/     ← Issue tracking
@@ -303,4 +303,4 @@ cross-session continuity when work doesn't fit neatly into a bead.
     gt mail send mayor/ -s "🤝 HANDOFF: <brief>" -m "<context>"
 ```
 
-Town root: $HOME/gt
+Town root: /Users/liteman/gt
