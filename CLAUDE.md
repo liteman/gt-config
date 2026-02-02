@@ -19,6 +19,47 @@ The obra/superpowers plugin provides structured development methodology. Use it 
 
 ---
 
+## Design Workflows
+
+For significant architectural decisions, use structured design before implementation.
+
+### When to Use Design Workflows
+- Solution approach is not obvious
+- Multiple architectural options with significant trade-offs
+- Decision has high reversal cost (cross-rig, data model, protocol)
+- Impact spans multiple rigs
+
+### When to Skip (Go to Superpowers)
+- Pattern already exists in codebase
+- Change localized to one rig/module
+- Requirements crystal clear
+- Low-risk and reversible
+
+### Design Workflow Location
+- **Templates**: `design/templates/` (DESIGN_DOCUMENT, ADR_TEMPLATE, SESSION_NOTES)
+- **Phase workflows**: `design/workflows/` (exploration through validation)
+- **Conventions**: `design/conventions/design-thinking.md`
+- **Cross-rig ADRs**: `design/adr/`
+
+### Design + Superpowers Pipeline
+
+| Step | Tool | Agent | Model |
+|------|------|-------|-------|
+| 1. Explore problem | `/superpowers:brainstorm` | Mayor | opus |
+| 2. Structured design | `design/workflows/*` phases | Mayor (cross-rig) / Crew (rig) | opus |
+| 3. Finalize & ADRs | `/finalize-design` | Mayor | opus |
+| 4. Implementation plan | `/superpowers:write-plan` | Mayor | sonnet |
+| 5. Execute | `/superpowers:execute-plan` or `gt sling` | Crew/polecats | sonnet |
+
+### Cross-Rig vs Rig-Specific Design
+
+| Scope | Design at | ADRs stored | Leader |
+|-------|-----------|-------------|--------|
+| Cross-rig (architecture, protocols) | Town/Mayor | `design/adr/` | Mayor |
+| Rig-specific (feature, refactor) | Crew worktree | `<rig>/crew/*/docs/adr/` | Crew |
+
+---
+
 ## Task Subagent Model Selection
 
 When spawning Task subagents, select the model that right-sizes cost vs capability. Default to **sonnet** when uncertain.
@@ -69,6 +110,7 @@ Rule of thumb: If the subagent needs to reason about trade-offs or hold 5+ conce
 | Analyze a diff or PR                      | sonnet                     |
 | Execute individual plan steps             | sonnet                     |
 | Design a new feature interactively        | /superpowers:brainstorm    |
+| Structured design phases (6-phase process)| /start-design-session + opus |
 | Create implementation plan from design    | /superpowers:write-plan    |
 | Execute plan with checkpoints             | /superpowers:execute-plan  |
 | Debug complex issue methodically          | systematic-debugging skill |

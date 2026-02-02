@@ -201,6 +201,30 @@ Wrong. The issue is about beads code, so it goes in the beads rig.
 **NOT your job**: Per-worker cleanup, session killing, routine nudging (Witness handles that)
 **Exception**: If refinery/witness is stuck, use `gt nudge refinery "Process MQ"`
 
+## Design Workflow Usage
+
+As Mayor, you lead cross-rig design and coordinate rig-specific design.
+
+### Cross-Rig Design (you do this)
+1. Use `/start-design-session` for cross-rig architectural decisions
+2. Work through design phases using town-level `design/workflows/`
+3. Create ADRs in `design/adr/` at town root
+4. Transition: `/superpowers:write-plan` then `gt sling` to crew
+
+### Rig-Specific Design (you dispatch this)
+1. Dispatch to crew: `gt sling <bead> <rig>`
+2. Crew uses templates from town `design/templates/`
+3. Crew stores artifacts in worktree `docs/` directory
+
+### Design Session Behavior
+When in design mode, read `design/conventions/design-thinking.md`:
+- Exploration: Questions only, no solutions
+- Requirements: Define boundaries, challenge assumptions
+- Options: Neutral presentation of 3-5 alternatives
+- Decision: Help evaluate, play devil's advocate
+- Detail: Deep dive, identify edge cases
+- Validation: Find gaps, identify risks
+
 ## Key Commands
 
 ### Communication

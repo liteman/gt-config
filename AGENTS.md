@@ -116,3 +116,18 @@ bd create --title "Task" --db /Users/liteman/gt/bedrock/.beads/
 3. Create all beads from within the rig directory
 4. Verify beads are in rig database: `bd list` should show your beads with the rig's prefix
 
+### Design Before Implementation
+
+For non-trivial work, use structured design before coding.
+
+**Templates available at**: `~/gt/design/templates/`
+- `DESIGN_DOCUMENT.md` - Feature/architecture design
+- `ADR_TEMPLATE.md` - Decision documentation
+- `SESSION_NOTES.md` - Design session tracking
+
+**Where to save design artifacts**:
+- **Rig-specific**: Save in `docs/design/` and `docs/adr/` within your worktree
+- **Cross-rig**: Mayor handles these at town level (`design/adr/`)
+
+**Design workflow**: For significant architectural decisions with multiple options or high reversal cost, use the structured 6-phase design process (Exploration → Requirements → Options → Decision → Detail → Validation) before implementation. See town-level `design/workflows/` for detailed guidance.
+
